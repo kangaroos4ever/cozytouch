@@ -1,5 +1,17 @@
 # Travail dans le fork Cozytouch de Yann
 
+## Travail simultané avec Claude Code et Codex — 30 novembre 2026
+
+Décision confirmée de Yann pour les projets actuels et futurs, sur Mac Studio et MacBook Pro. `AGENTS.md` est la référence commune. À l’initialisation d’un nouveau projet, reprendre cette règle dans `AGENTS.md` et prévoir un `CLAUDE.md` qui importe `@AGENTS.md`.
+
+- **`main` et `beta` restent les branches partagées** : `main` pour la stable après validation de Yann, `beta` pour intégrer les tâches terminées. Conserver les dossiers permanents des deux branches. Les mentions plus anciennes du travail direct dans le dossier `-Beta` s’appliquent au travail exclusif, avec les règles du projet.
+- **Tâches parallèles** : après vérification du dépôt et `git fetch origin --tags`, chaque tâche qui écrit dans le dépôt, y compris pour un rapport ou une note de mémoire, part de la dernière `origin/beta` sur une branche distincte, par exemple `travail/claude-galerie-20261130` ou `travail/codex-export-20261130`. Utiliser un nom disponible localement et à distance, avec un suffixe si besoin. Sur un même Mac, donner à chaque tâche son propre worktree. Sur deux Mac, un dossier local propre peut être temporairement affecté à la branche de tâche s’il est réservé à cette tâche. Ne jamais utiliser à deux le même dossier de travail ni écrire simultanément sur la même branche.
+- **Démarrage** : depuis le dépôt, `git worktree add -b <branche-tâche> <dossier-local> origin/beta`, puis travailler dans ce dossier. Pour reprendre une branche de tâche existante, récupérer sa référence distante et reprendre son worktree ou le créer depuis la branche correspondante. Le dossier est local. Pousser les commits de la tâche immédiatement sur le dépôt d’origine du projet. Au premier envoi : `git push --set-upstream origin <branche-tâche>`. Vérifier la ref distante. Préserver les changements locaux et les worktrees des autres tâches. Aucun push forcé.
+- **Vérification et mémoire** : une demande strictement en lecture seule se termine dans la conversation avec le commit vérifié. Si le rapport ou une décision doit être partagé dans Git, l’écrire sur la branche de tâche, de préférence dans une note dédiée au chantier. Intégrer ensuite les éléments durables dans la mémoire commune du projet, avec leur statut et leur source, sans doublon.
+- **Intégration** : après vérification et selon le périmètre autorisé, un seul intégrateur à la fois récupère la dernière `origin/beta` et y intègre les tâches prêtes dans l’ordre choisi. Il résout les conflits, notamment de documentation, puis vérifie le résultat combiné et pousse sur `beta`. Si Forgejo ou GitHub refuse le push car `beta` a avancé, relire la nouvelle base et vérifier à nouveau l’intégration. La tâche isolée n’autorise ni promotion vers `main` ni déploiement. Retirer le worktree temporaire seulement s’il est propre et si ses résultats sont préservés. La suppression d’une branche distante reste une action distincte.
+
+Pour Cozytouch, pousser uniquement vers le fork `origin` de Yann. Les contributions vers `upstream` suivent les autorisations et règles spécifiques du projet. Le `CLAUDE.md` contient le guide technique amont.
+
 Les conventions communes du dossier Développements logiciels s'appliquent.
 Lire aussi `CLAUDE.md`, `MEMORY.md`, `ETAT_PROJET.md` et `MEMOIRE_PARTAGEE.md`.
 

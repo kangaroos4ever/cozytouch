@@ -46,3 +46,8 @@ Les réglages de CI beta et documents propres au fork restent sur beta.
 L’option d’accès en écriture et aux secrets pour les mainteneurs est décochée.
 Aucune fusion, release, promotion main ni installation Home Assistant.
 Statut : proposition ouverte, revue du mainteneur attendue.
+
+## Travail simultané Claude Code et Codex — décision du 30 novembre 2026
+
+- **Confirmé** : garder `main` (stable) et `beta` (intégration). En parallèle, un worktree ou dossier exclusif et une branche publiée par tâche, notes comprises. Les vérifications strictement en lecture seule ne modifient pas le dépôt. L’intégration dans `beta` se fait une tâche à la fois après vérification. Voir `AGENTS.md` pour le déroulé.
+- **Source** : Yann, conversation « Gestion global des developpements », demande explicite du 30 novembre 2026 d’appliquer le fonctionnement avec Claude Code et Codex à tous les projets.
