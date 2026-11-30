@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # Atlantic Cozytouch — Home Assistant integration
 
 A custom integration talking to Atlantic's Cozytouch cloud. It is not the
