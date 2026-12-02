@@ -51,3 +51,8 @@ Statut : proposition ouverte, revue du mainteneur attendue.
 
 - **Confirmé** : garder `main` (stable) et `beta` (intégration). En parallèle, un worktree ou dossier exclusif et une branche publiée par tâche, notes comprises. Les vérifications strictement en lecture seule ne modifient pas le dépôt. L’intégration dans `beta` se fait une tâche à la fois après vérification. Voir `AGENTS.md` pour le déroulé.
 - **Source** : Yann, conversation « Gestion global des developpements », demande explicite du 30 novembre 2026 d’appliquer le fonctionnement avec Claude Code et Codex à tous les projets.
+
+## Lisibilité du code — décision globale du 2 décembre 2026
+
+- **Confirmé** par Yann pour tous les projets, à partir de la reprise PhotoPilot : code lisible et débogable, viser 120 caractères par ligne et relire au-delà de 160. Séparer les instructions et les opérations susceptibles d’échouer indépendamment, tests compris. Appliquer à chaque changement et reprendre progressivement l’existant par parcours. Voir la règle durable dans `AGENTS.md`.
+- **Source** : demande de Yann dans « Gestion global des developpements » le 2 décembre 2026.
