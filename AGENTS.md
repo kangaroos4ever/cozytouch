@@ -77,3 +77,9 @@ Lire aussi `CLAUDE.md`, `MEMORY.md`, `ETAT_PROJET.md` et `MEMOIRE_PARTAGEE.md`.
   et suivre la CI du fork. Ne pas annoncer de validation Home Assistant réelle.
 - Conserver les règles du projet d'origine pour les contributions futures ;
   ne pas déclencher de release, de tag ou de déploiement.
+
+## Charte graphique du projet
+
+Consulter la charte du logiciel [`CHARTE_GRAPHIQUE.md`](<CHARTE_GRAPHIQUE.md>) avant de
+créer ou de modifier un écran. Appliquer les règles documentées aux éléments touchés et
+mettre à jour la charte dans le même chantier lorsqu’une évolution visuelle est validée.
