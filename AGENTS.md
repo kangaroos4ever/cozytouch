@@ -11,6 +11,38 @@ Décision confirmée de Yann pour tous les projets actuels et futurs, sur toutes
 
 Source : demande de Yann du 2 décembre 2026 dans « Gestion global des developpements », à partir de la reprise du service ProductFinishing et de ses tests dans PhotoPilot. Reprendre cette règle à la création de chaque nouveau projet.
 
+### Contrôle automatique des lignes modifiées — 2 décembre 2026
+
+Le contrôle partagé de lisibilité, issu de PhotoPilot, signale les lignes de code
+ajoutées ou modifiées qui dépassent **160 caractères**. La cible de rédaction
+reste **120 caractères**. Les lignes intactes, dépendances tierces et fichiers
+minifiés sont hors du contrôle. Une exception justifiée reste possible.
+
+- `python3 bin/check-readability.py --staged` examine l’index du prochain commit.
+  Sur une branche de tâche, `python3 bin/check-readability.py --base origin/beta`
+  examine le diff des commits depuis la base commune.
+- Le hook versionné lance ce contrôle automatiquement avant le commit. Les
+  dépassements donnent un avertissement avec le fichier et le numéro de ligne.
+  Ajouter `--strict` quand une vérification doit renvoyer un échec au-delà de 160.
+- Activer le hook une fois **par clone**, depuis la racine du projet. Avec les
+  hooks Git par défaut et sans hook existant à cet emplacement, copier
+  `Developpement/Hooks/pre-commit` vers `git rev-parse --git-path hooks/pre-commit`
+  et lui donner le droit d’exécution. Par exemple :
+
+  ```sh
+  hook="$(git rev-parse --path-format=absolute --git-path hooks/pre-commit)"
+  if [ ! -e "$hook" ] && [ ! -L "$hook" ]; then
+      cp -n Developpement/Hooks/pre-commit "$hook" && chmod +x "$hook"
+  fi
+  ```
+
+  Avec un hook existant ou un `core.hooksPath` personnalisé, préserver son
+  fonctionnement et y intégrer l’appel au contrôle. Les worktrees d’un clone
+  standard partagent ce hook. Python 3.9 ou plus récent sert au contrôle local.
+- Reprendre ce contrôle et sa procédure d’activation dans les futurs projets.
+
+Source : demande de Yann du 2 décembre 2026, généralisation du contrôle PhotoPilot.
+
 ## Travail simultané avec Claude Code et Codex — 30 novembre 2026
 
 Décision confirmée de Yann pour les projets actuels et futurs, sur Mac Studio et MacBook Pro. `AGENTS.md` est la référence commune. À l’initialisation d’un nouveau projet, reprendre cette règle dans `AGENTS.md` et prévoir un `CLAUDE.md` qui importe `@AGENTS.md`.

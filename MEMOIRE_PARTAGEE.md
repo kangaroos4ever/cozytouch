@@ -56,3 +56,7 @@ Statut : proposition ouverte, revue du mainteneur attendue.
 
 - **Confirmé** par Yann pour tous les projets, à partir de la reprise PhotoPilot : code lisible et débogable, viser 120 caractères par ligne et relire au-delà de 160. Séparer les instructions et les opérations susceptibles d’échouer indépendamment, tests compris. Appliquer à chaque changement et reprendre progressivement l’existant par parcours. Voir la règle durable dans `AGENTS.md`.
 - **Source** : demande de Yann dans « Gestion global des developpements » le 2 décembre 2026.
+
+## Contrôle automatique de lisibilité — décision du 2 décembre 2026
+
+- **Confirmé** par Yann : généraliser l’avertissement PhotoPilot sur les lignes ajoutées ou modifiées, avec seuil de revue à 160. Scripts, modes d’exécution et activation par clone documentés dans `AGENTS.md`.

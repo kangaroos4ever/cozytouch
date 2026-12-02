@@ -1,0 +1,5 @@
+#!/bin/sh
+# Older branches may predate the readability check.
+if [ -f bin/check-readability.py ]; then
+    exec python3 bin/check-readability.py --staged
+fi
