@@ -1,5 +1,16 @@
 # Travail dans le fork Cozytouch de Yann
 
+## Lisibilité du code et débogage — 2 décembre 2026
+
+Décision confirmée de Yann pour tous les projets actuels et futurs, sur toutes les branches de développement et de livraison. Toute personne qui relit le code doit pouvoir suivre son déroulement et isoler une erreur à partir du fichier et du numéro de ligne. La règle couvre le code maintenu par le projet, y compris les scripts, les vues et les tests.
+
+- Présenter les instructions exécutables sur des lignes distinctes. Indenter les conditions, boucles et branches d’erreur. Déplier les expressions enchaînées ou imbriquées lorsqu’elles masquent les étapes. Utiliser des noms explicites, notamment pour les valeurs intermédiaires et les opérations métier. Rendre chaque assertion repérable dans les tests.
+- Viser **120 caractères par ligne**. Au-delà de **160 caractères**, relire et découper à un endroit qui rend la logique plus claire. Une URL, un littéral ou une valeur dont la découpe réduirait la lisibilité ou modifierait le sens peut rester entier. La règle porte sur les sources maintenues. Les fichiers générés, minifiés pour la livraison ou fournis par des tiers suivent leur propre format.
+- Séparer en particulier les opérations qui peuvent échouer indépendamment, par exemple lire, valider, transformer puis enregistrer une donnée. Une erreur ou un point d’arrêt doit permettre de retrouver l’étape concernée. Décomposer une méthode dense autour d’étapes cohérentes lorsque cela améliore la compréhension.
+- Vérifier les lignes ajoutées ou modifiées avant commit, avec le contrôle du projet lorsqu’il existe. Reprendre progressivement le code historique par parcours. Séparer les commits de mise en forme, de réorganisation du code et de changement fonctionnel. Pour une reprise de code existant, préserver le comportement et vérifier le parcours touché avant et après.
+
+Source : demande de Yann du 2 décembre 2026 dans « Gestion global des developpements », à partir de la reprise du service ProductFinishing et de ses tests dans PhotoPilot. Reprendre cette règle à la création de chaque nouveau projet.
+
 ## Travail simultané avec Claude Code et Codex — 30 novembre 2026
 
 Décision confirmée de Yann pour les projets actuels et futurs, sur Mac Studio et MacBook Pro. `AGENTS.md` est la référence commune. À l’initialisation d’un nouveau projet, reprendre cette règle dans `AGENTS.md` et prévoir un `CLAUDE.md` qui importe `@AGENTS.md`.
