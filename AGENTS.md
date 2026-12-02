@@ -54,3 +54,9 @@ Décision confirmée de Yann pour les projets actuels et futurs, sur Mac Studio 
 - **Intégration** : après vérification et selon le périmètre autorisé, un seul intégrateur à la fois récupère la dernière `origin/beta` et y intègre les tâches prêtes dans l’ordre choisi. Il résout les conflits, notamment de documentation, puis vérifie le résultat combiné et pousse sur `beta`. Si Forgejo ou GitHub refuse le push car `beta` a avancé, relire la nouvelle base et vérifier à nouveau l’intégration. La tâche isolée n’autorise ni promotion vers `main` ni déploiement. Retirer le worktree temporaire seulement s’il est propre et si ses résultats sont préservés. La suppression d’une branche distante reste une action distincte.
 
 Pour Cozytouch, pousser uniquement vers le fork `origin` de Yann. Les contributions vers `upstream` suivent les autorisations et règles spécifiques du projet. Le `CLAUDE.md` contient le guide technique amont.
+
+## Charte graphique du projet
+
+Consulter la charte du logiciel [`CHARTE_GRAPHIQUE.md`](<CHARTE_GRAPHIQUE.md>) avant de
+créer ou de modifier un écran. Appliquer les règles documentées aux éléments touchés et
+mettre à jour la charte dans le même chantier lorsqu’une évolution visuelle est validée.
