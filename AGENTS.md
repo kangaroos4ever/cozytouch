@@ -84,3 +84,9 @@ Lire aussi `CLAUDE.md`, `MEMORY.md`, `ETAT_PROJET.md` et `MEMOIRE_PARTAGEE.md`.
 Consulter la charte du logiciel [`CHARTE_GRAPHIQUE.md`](<CHARTE_GRAPHIQUE.md>) avant de
 créer ou de modifier un écran. Appliquer les règles documentées aux éléments touchés et
 mettre à jour la charte dans le même chantier lorsqu’une évolution visuelle est validée.
+
+Lorsqu’un logiciel possède un back-office, documenter explicitement dans sa charte
+les écrans d’administration et, lorsqu’il existe, le front-office. Indiquer ce qui est
+commun et préciser par espace la hiérarchie des textes, les espacements, la navigation,
+les commandes et leurs états. Cette règle vaut aussi pour une administration native.
+Regrouper les petites variations autour de valeurs de référence par usage.
